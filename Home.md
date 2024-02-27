@@ -15,15 +15,15 @@ Structures describe data layout alone. There is no inheritance or any kind of ob
 ## Enumerations
 A named sum type. Like a Rust enum or a tagged union in C.
 
-# Classes
+## Classes
 Classes allow for object-oriented programming approaches. If a method on a class is declared `virtual` it may be overridden by subclasses.
 
-# Templates/Generics
+## Templates/Generics
 May consider an implementation IN the case that the core language is completed. 
 Likely will operate with monomorphization.
 
 
-# Basic Data Types
+## Basic Data Types
 
 The basic data types are:
 * u,i{8,16,32,64} - unsigned or signed integers, overflow is defined
@@ -38,6 +38,11 @@ The basic data types are:
 * T? - a possibly-not-present type.
 * T@ - either T or an error.
 
+## Unique Operators
+* A as B -> B - infallible cast. error conditions will be propagated up automatically.
+* A as? B -> B@ - fallible cast. error condition is held in the returned type.
+* f"any string" -> format string. syntax similar to Python.
+
 ## Error Handling
 
 Undecided. Exceptions are reasonably nice to program with but make reasoning about control flow within the compiler more annoying. 
@@ -50,8 +55,11 @@ namespace my_cool_namespace {
 
     fn main(args: [string]) -> i32 {
         let first_arg: string = args[1];
-        let first_arg_as_number: i32@ = first_arg as? i32;
-        std::print("{#args} arguments were given!");
+        let first_arg_as_number_or_error: i32@ = first_arg as? i32;
+        let first_arg_as_number: i32 = release (first_arg_as_number_or_error) else (error) {
+            std::panic(error);
+        };
+        std::print(f"{#args} arguments were given!");
         first_arg_as_number
     };
 
