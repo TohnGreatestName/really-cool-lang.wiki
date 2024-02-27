@@ -65,3 +65,6 @@ namespace my_cool_namespace {
 
 };
 ```
+
+Instead of the `T@` denoting a type-or-error and having `as` and `as?` as the different casts,
+I might try having `as` return the value or error & `into` be the infallible variant. The return value would also be different anonymous sum types for whatever is being called, rather than a blanket `T@` type.
