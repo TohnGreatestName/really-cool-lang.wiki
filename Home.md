@@ -50,6 +50,16 @@ T?, T@ and the anonymous sum type all have "value" semantics due to the behavior
 * A as? B -> B@ - fallible cast. error condition is held in the returned type.
 * f"any string" -> format string. syntax similar to Python.
 * defer (expr) - run `expr` at the end of the current scope, no matter if it completed successfully.
+* defer (expr) { block } - like `defer` however creates a new scope.
+
+I intend to have defer for easy destructors, imagine a case like:
+```
+let file = std::open("file.txt");
+defer (file.close()) {
+    let data = file.read_all();
+    do_stuff(data);
+};
+```
 
 ## Error Handling
 
