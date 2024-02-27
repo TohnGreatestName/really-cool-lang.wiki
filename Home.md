@@ -67,7 +67,7 @@ namespace my_cool_namespace {
         let first_arg_as_number: i32 = release (first_arg_as_number_or_error) else (error) {
             std::panic(error);
         };
-        std::print(f"{#args} arguments were given!");
+        std::println(f"{#args} arguments were given!");
         first_arg_as_number
     };
 
@@ -87,7 +87,7 @@ namespace my_cool_namespace {
         let first_arg_as_number: i32 = release (first_arg_as_number_or_error) else (error: IntegerParseError) {
             std::panic(error);
         };
-        std::print(f"{#args} arguments were given!");
+        std::println(f"{#args} arguments were given!");
         first_arg_as_number
     };
 
