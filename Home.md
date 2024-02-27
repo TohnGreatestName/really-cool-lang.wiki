@@ -68,3 +68,20 @@ namespace my_cool_namespace {
 
 Instead of the `T@` denoting a type-or-error and having `as` and `as?` as the different casts,
 I might try having `as` return the value or error & `into` be the infallible variant. The return value would also be different anonymous sum types for whatever is being called, rather than a blanket `T@` type.
+
+For example:
+```
+namespace my_cool_namespace {
+
+    fn main(args: [string]) -> i32 {
+        let first_arg: string = args[1];
+        let first_arg_as_number_or_error: i32 | IntegerParseError = first_arg as i32;
+        let first_arg_as_number: i32 = release (first_arg_as_number_or_error) else (error: IntegerParseError) {
+            std::panic(error);
+        };
+        std::print(f"{#args} arguments were given!");
+        first_arg_as_number
+    };
+
+};
+```
