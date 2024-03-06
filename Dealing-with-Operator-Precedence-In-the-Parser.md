@@ -1,5 +1,5 @@
 This is something I should think about. Currently, the nested structs are quite annoying.
-My formal parser knowledge extends to reading about half of [The Dragon Book](https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools) and another finite-state automata book that I forgot the name of more than a year ago, so I am hardly knowledgeable.
+My formal parser knowledge extends to reading about half of [The Dragon Book](https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools) (and another finite-state automata book that I forgot the name of) which was more than a year ago, so I am hardly knowledgeable.
 
 We can't just eat left-to-right. Consider the expression $1 + 2 * 5$. If we ate left to right, we would follow a sequence of evaluation steps like:
 * $1 + 2 * 5$
