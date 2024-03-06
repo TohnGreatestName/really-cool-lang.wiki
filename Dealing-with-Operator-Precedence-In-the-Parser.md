@@ -24,7 +24,7 @@ factor ::=  number [ "*" factor | "/" factor ]
          |  '(' term ')'  ;
 
 ```
-(been a while since I have written a grammar, might be off)
+(been a while since I have written a grammar, might be off. The grammar must not be left-recursive because of the way the parser is built)
 
 I would like to keep the recursive descent parser (building a fancier state-machine parser sounds like a pain) but
 I want a nicer API for dealing with operator precedence. The nested structs right now are quite annoying.
