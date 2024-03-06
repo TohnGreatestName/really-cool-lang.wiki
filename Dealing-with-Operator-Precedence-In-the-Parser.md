@@ -1,0 +1,30 @@
+This is something I should think about. Currently, the nested structs are quite annoying.
+My formal parser knowledge extends to reading about half of [The Dragon Book](https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools) and another finite-state automata book that I forgot the name of more than a year ago, so I am hardly knowledgeable.
+
+We can't just eat left-to-right. Consider the expression $1 + 2 * 5$. If we ate left to right, we would follow a sequence of evaluation steps like:
+* $1 + 2 * 5$
+* $3 * 5$
+* $15$
+
+</br>
+
+however the multiplication operator has higher precedence, so this should be evaluated as:
+* $1 + 2 * 5$
+* $1 + 10$
+* $11$
+
+</br>
+
+Our grammar for parsing these right now looks like, in somewhat-EBNF:
+```ebnf
+
+term   ::=  factor [ "+" term | "-" term ] ;
+
+factor ::=  number [ "*" factor | "/" factor ]
+         |  '(' term ')'  ;
+
+```
+(been a while since I have written a grammar, might be off)
+
+I would like to keep the recursive descent parser (building a fancier state-machine parser sounds like a pain) but
+I want a nicer API for dealing with operator precedence. The nested structs right now are quite annoying.
