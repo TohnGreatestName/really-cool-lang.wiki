@@ -30,3 +30,22 @@ I would like to keep the recursive descent parser (building a fancier state-mach
 I want a nicer API for dealing with operator precedence. The nested structs right now are quite annoying.
 
 As well, multiplication/division are on the same level here. In mathematics, they are not. They each have to be on their own level, theoretically. This is super bloated, and I need a nicer API solution for representing constructs like this.
+
+```rust
+impl Parseable for Expr {
+    fn parse(state: &mut ParseState) -> ParseResult<Self> {
+        state.begin(|ctx| {
+            let num = ctx.parse::<Number>()?;
+            Expr::Number(num)        
+        }).then_eat::<Char<'/'>(Level(1), |ctx, val| {
+            Expr::Divide(val, ctx.parse::<Expr>(Level(0))?)
+        }).then_eat::<Char<'*'>(Level(2), |ctx, val| {
+            Expr::Multiply(val, ctx.parse::<Expr>(Level(1))?)
+        }).then_eat::<Char<'+'>(Level(3), |ctx, val| {
+            Expr::Add(val, ctx.parse::<Expr>(Level(2))?)
+        }).then_eat::<Char<'-'>(Level(4), |ctx, val| {
+            Expr::Subtract(val, ctx.parse::<Expr>(Level(3))?)
+        })
+    }
+}
+```
