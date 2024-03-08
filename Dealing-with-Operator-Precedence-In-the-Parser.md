@@ -33,7 +33,7 @@ As well, multiplication/division are on the same level here. In mathematics, the
 
 ```rust
 impl Parseable for Expr {
-    fn parse(state: &mut ParseState) -> ParseResult<Self> {
+    fn parse(state: &mut ParseCtx) -> ParseResult<Self> {
         state.begin(|ctx| {
             let num = ctx.parse::<Number>()?;
             Expr::Number(num)        
@@ -49,3 +49,4 @@ impl Parseable for Expr {
     }
 }
 ```
+This API will have ctx.parse() take in a Level parameter, and any cases of the given level or lower will be used.
